@@ -17,6 +17,12 @@
       "title": "Добавить фильтр выполненных карточек",
       "isDone": false,
       "isUrgent": false
+    },
+    {
+      "title": "Test",
+      "isDone": false,
+      "isUrgent": false,
+      "id": "Lt_4LyelzRI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
