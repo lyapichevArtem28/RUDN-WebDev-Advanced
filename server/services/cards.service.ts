@@ -49,3 +49,19 @@ export function deleteCard(id: string) {
 
     return newCards.length !== cards.length;
 }
+
+export function updateCard(id: string, isDone: boolean) {
+    const card = cards.find(c => c.id === id);
+
+    if (!card) {
+        return null;
+    }
+
+    card.isDone = isDone;
+
+    return card;
+}
+
+export function updateCardDone(id: string, isDone: boolean) {
+    return updateCard(id, isDone);
+}

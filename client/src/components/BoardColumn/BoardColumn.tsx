@@ -3,30 +3,21 @@ import { BoardCard } from "../BoardCard/BoardCard";
 import styles from "./BoardColumn.module.css";
 
 type Props = {
+  title: string;
   cards: Card[];
-  totalCount: number;
 };
 
-export function BoardColumn({ cards, totalCount }: Props) {
-  const visibleCount = cards.length;
-  const showCounter = visibleCount !== totalCount;
-
+export function BoardColumn({ title, cards }: Props) {
   return (
     <section className={styles.column}>
       <h2 className={styles.title}>
-        К выполнению
-        {showCounter ? (
-          <span className={styles.counter}>
-            {visibleCount} из {totalCount}
-          </span>
-        ) : (
-          <span className={styles.counter}>{totalCount}</span>
-        )}
+        {title} <span style={{ opacity: 0.6, marginLeft: "6px" }}>{cards.length}</span>
       </h2>
       <div className={styles.cards}>
         {cards.map((card) => (
           <BoardCard
             key={card.id}
+            id={card.id}
             title={card.title}
             isDone={card.isDone}
           />

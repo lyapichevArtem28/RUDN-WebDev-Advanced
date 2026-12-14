@@ -1,4 +1,4 @@
-import { createCard, deleteCard, getAllCards } from "../services/cards.service.ts";
+import { createCard, deleteCard, getAllCards, updateCardDone } from "../services/cards.service.ts";
 import type { Request, Response } from "express";
 
 export function get(req: Request, res: Response) {
@@ -29,4 +29,29 @@ export function remove(req: Request, res: Response) {
     } else {
         res.sendStatus(204);
     }
+}
+
+export function patch(req: Request, res: Response) {
+    const id = req.query.id?.toString();
+
+    if (!id) {
+        res.sendStatus(400);
+        return;
+    }
+
+    const isDone = req.body.isDone;
+
+    if (isDone === undefined) {
+        res.sendStatus(400);
+        return;
+    }
+
+    const updatedCard = updateCardDone(id, isDone);
+
+    if (!updatedCard) {
+        res.sendStatus(404);
+        return;
+    }
+
+    res.json(updatedCard);
 }
