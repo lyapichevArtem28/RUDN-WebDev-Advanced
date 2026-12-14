@@ -21,14 +21,16 @@ let cards: Card[] = [
     },
 ];
 
+let nextId = 4;
+
 export function getAllCards() {
     return cards;
 }
 
 export function createCard(title: string) {
     const newCard: Card = {
-        id: "2",
-        title: title,
+        id: String(nextId++),
+        title,
         isDone: false,
         isUrgent: false
     };
