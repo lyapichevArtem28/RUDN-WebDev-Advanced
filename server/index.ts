@@ -1,4 +1,4 @@
-﻿import express from "express";
+﻿import express, { type Request, type Response, type NextFunction } from "express";
 
 type Card = {
   id: string;
@@ -37,6 +37,28 @@ app.post("/cards", (req, res) => {
 
   cards.push(newCard);
   res.status(201).json(newCard);
+});
+
+app.delete("/cards/:id", (req, res) => {
+  const { id } = req.params;
+  const index = cards.findIndex((card) => card.id === id);
+
+  if (index === -1) {
+    res.status(404).json({ error: "Карточка не найдена" });
+    return;
+  }
+
+  cards.splice(index, 1);
+  res.status(204).send();
+});
+
+app.use((req, res) => {
+  res.status(404).json({ error: "Маршрут не найден" });
+});
+
+app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+  console.error(err);
+  res.status(500).json({ error: "Внутренняя ошибка сервера" });
 });
 
 app.listen(3001, () => {
