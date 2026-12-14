@@ -1,11 +1,1 @@
-{
-  "compilerOptions": {
-    "target": "esnext",
-    "module": "nodenext",
-    "types": ["node"],
-    "strict": true,
-    "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true
-  }
-}
+{"compilerOptions":{"target":"esnext","module":"nodenext","types":["node"],"strict":true,"noEmit":true,"allowImportingTsExtensions":true,"erasableSyntaxOnly":true}}
