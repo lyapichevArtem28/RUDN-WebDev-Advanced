@@ -21,14 +21,16 @@ let cards: Card[] = [
     },
 ];
 
+let nextId = 4;
+
 export function getAllCards() {
     return cards;
 }
 
 export function createCard(title: string) {
     const newCard: Card = {
-        id: "2",
-        title: title,
+        id: String(nextId++),
+        title,
         isDone: false,
         isUrgent: false
     };
@@ -46,4 +48,20 @@ export function deleteCard(id: string) {
     cards = newCards;
 
     return newCards.length !== cards.length;
+}
+
+export function updateCard(id: string, isDone: boolean) {
+    const card = cards.find(c => c.id === id);
+
+    if (!card) {
+        return null;
+    }
+
+    card.isDone = isDone;
+
+    return card;
+}
+
+export function updateCardDone(id: string, isDone: boolean) {
+    return updateCard(id, isDone);
 }

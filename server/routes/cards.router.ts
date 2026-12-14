@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { get, post, remove } from "../controllers/cards.controller.ts";
+import { get, post, remove, patch } from "../controllers/cards.controller.ts";
 import { checkCard } from "../middlewares/checkCard.ts";
 
 export const cardsRouter = Router();
@@ -13,3 +13,5 @@ cardsRouter.post(
 );
 
 cardsRouter.delete('/cards', remove);
+
+cardsRouter.patch('/cards', patch);
