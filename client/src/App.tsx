@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchCards } from "./api/cards";
+import { useBoardFilters } from "./store/boardFilters";
 import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
@@ -11,6 +12,9 @@ function App() {
     queryFn: fetchCards,
   });
 
+  const hideCompleted = useBoardFilters((s) => s.hideCompleted);
+  const visibleCards = hideCompleted ? cards.filter((c) => !c.isDone) : cards;
+
   return (
     <div className={styles.app}>
       <BoardHeader />
@@ -20,7 +24,7 @@ function App() {
           {isLoading ? (
             <div>Загрузка...</div>
           ) : (
-            <BoardColumn cards={cards} />
+            <BoardColumn cards={visibleCards} totalCount={cards.length} />
           )}
         </div>
       </main>

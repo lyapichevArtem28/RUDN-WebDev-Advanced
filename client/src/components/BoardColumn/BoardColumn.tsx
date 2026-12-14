@@ -4,12 +4,25 @@ import styles from "./BoardColumn.module.css";
 
 type Props = {
   cards: Card[];
+  totalCount: number;
 };
 
-export function BoardColumn({ cards }: Props) {
+export function BoardColumn({ cards, totalCount }: Props) {
+  const visibleCount = cards.length;
+  const showCounter = visibleCount !== totalCount;
+
   return (
     <section className={styles.column}>
-      <h2 className={styles.title}>К выполнению</h2>
+      <h2 className={styles.title}>
+        К выполнению
+        {showCounter ? (
+          <span className={styles.counter}>
+            {visibleCount} из {totalCount}
+          </span>
+        ) : (
+          <span className={styles.counter}>{totalCount}</span>
+        )}
+      </h2>
       <div className={styles.cards}>
         {cards.map((card) => (
           <BoardCard
