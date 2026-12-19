@@ -22,3 +22,14 @@ export async function remove(req: Request, res: Response) {
 
   res.status(204).end();
 }
+export async function updateDone(req: Request, res: Response) {
+  const { isDone } = req.body;
+  const updatedCard = await cardsService.updateDone(String(req.params.id), isDone);
+
+  if (!updatedCard) {
+    res.status(404).json({ error: "Карточка не найдена" });
+    return;
+  }
+
+  res.json(updatedCard);
+}

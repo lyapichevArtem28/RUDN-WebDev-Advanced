@@ -31,3 +31,13 @@ export async function remove(id: string): Promise<boolean> {
   cards.splice(index, 1);
   return true;
 }
+export async function updateDone(id: string, isDone: boolean): Promise<Card | null> {
+  const card = cards.find((item) => item.id === id);
+
+  if (!card) {
+    return null;
+  }
+
+  card.isDone = isDone;
+  return card;
+}

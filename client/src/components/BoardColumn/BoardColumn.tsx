@@ -5,9 +5,10 @@ import styles from "./BoardColumn.module.css";
 type Props = {
   cards: Card[];
   totalCount: number;
+  onToggleCardDone: (id: string, isDone: boolean) => void;
 };
 
-export function BoardColumn({ cards, totalCount }: Props) {
+export function BoardColumn({ cards, totalCount, onToggleCardDone }: Props) {
   const visibleCount = cards.length;
   const showCounter = visibleCount !== totalCount;
 
@@ -29,6 +30,7 @@ export function BoardColumn({ cards, totalCount }: Props) {
             key={card.id}
             title={card.title}
             isDone={card.isDone}
+            onToggleDone={(isDone) => onToggleCardDone(card.id, isDone)}
           />
         ))}
       </div>
