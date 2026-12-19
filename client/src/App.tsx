@@ -8,10 +8,11 @@ import styles from "./App.module.css";
 
 function App() {
   const queryClient = useQueryClient();
+  const hideCompleted = useBoardFilters((s) => s.hideCompleted);
 
   const { data: cards = [], isLoading } = useQuery({
-    queryKey: ["cards"],
-    queryFn: fetchCards,
+    queryKey: ["cards", { hideDone: hideCompleted }],
+    queryFn: () => fetchCards(hideCompleted),
   });
 
   const toggleDoneMutation = useMutation({
@@ -21,9 +22,6 @@ function App() {
       queryClient.invalidateQueries({ queryKey: ["cards"] });
     },
   });
-
-  const hideCompleted = useBoardFilters((s) => s.hideCompleted);
-  const visibleCards = hideCompleted ? cards.filter((c) => !c.isDone) : cards;
 
   return (
     <div className={styles.app}>
@@ -35,7 +33,7 @@ function App() {
             <div>Загрузка...</div>
           ) : (
             <BoardColumn
-              cards={visibleCards}
+              cards={cards}
               totalCount={cards.length}
               onToggleCardDone={(id, isDone) =>
                 toggleDoneMutation.mutate({ id, isDone })
