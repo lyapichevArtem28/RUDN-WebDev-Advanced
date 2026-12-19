@@ -7,11 +7,13 @@
     "db:reset": "psql -U postgres -d kanban -f db/schema.sql && psql -U postgres -d kanban -f db/seed.sql"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
     "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
     "typescript": "^5.8.0"
   }
 }
