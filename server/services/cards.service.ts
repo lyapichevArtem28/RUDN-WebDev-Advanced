@@ -6,8 +6,8 @@ const cards: Card[] = [
   { id: "3", title: "Добавить фильтр выполненных карточек", isDone: false, isUrgent: false },
 ];
 
-export async function getAll(): Promise<Card[]> {
-  return cards;
+export async function getAll(hideDone = false): Promise<Card[]> {
+  return cardsRepository.findAll(hideDone);
 }
 
 export async function create(title: string): Promise<Card> {
