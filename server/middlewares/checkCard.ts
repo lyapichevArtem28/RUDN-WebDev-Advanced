@@ -1,14 +1,16 @@
-import type { NextFunction, Request, Response } from "express";
+import type { Request, Response, NextFunction } from "express";
 
 export function checkCard(
-    req: Request,
-    res: Response, 
-    next: NextFunction
+  req: Request,
+  res: Response,
+  next: NextFunction,
 ) {
-    if (!req.body.title) {
-        res.sendStatus(400);
-        return;
-    }
+  const { title } = req.body;
 
-    next();
+  if (typeof title !== "string" || !title.trim()) {
+    res.status(400).json({ error: "title обязателен и не может быть пустым" });
+    return;
+  }
+
+  next();
 }
